@@ -2,10 +2,10 @@ from setuptools import find_packages, setup
 
 setup(
     name="assistant-bot-G30",
-    version="0.1.5",
+    version="0.8.6",
     author="Group 30 (2025)",
     author_email="lestyshchenko@gmail.com, sagepol@gmail.com, 444ten@gmail.com, koliaepov@gmail.com, valerian.demichev@gmail.com, 3t.zarudenska@gmail.com",
-    description="Асистент-бот для управління контактами з підтримкою різних форматів збереження",
+    description="Консольний асистент-бот для управління контактами та нотатками з підтримкою тегів, пошуку та різних форматів збереження",
     long_description=open("README.md", encoding="utf-8").read(),
     long_description_content_type="text/markdown",
     url="https://github.com/LesDevLabs/project-group-30",

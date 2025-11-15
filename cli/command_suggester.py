@@ -28,6 +28,7 @@ class CommandSuggester:
         "birthdays",
         "help",
         "close",
+        "tag",
         "exit",
         "quit",
     ]
