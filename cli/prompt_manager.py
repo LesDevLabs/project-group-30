@@ -25,7 +25,7 @@ class PromptManager:
 
     def get_input(self, prompt_text: str = "Enter command: ") -> str:
         try:
-            formatted_prompt = HTML(f'<cyan>{prompt_text}</cyan>')
+            formatted_prompt = HTML(f"<cyan>{prompt_text}</cyan>")
             return self.session.prompt(formatted_prompt)
         except (KeyboardInterrupt, EOFError):
             raise

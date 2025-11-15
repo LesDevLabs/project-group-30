@@ -15,4 +15,5 @@ def input_error(func):
             return "Error: Contact not found."
         except Exception as e:
             return f"Unexpected Error: {e}"
+
     return wrapper

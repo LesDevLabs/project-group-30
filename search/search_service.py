@@ -1,6 +1,7 @@
 # search/search_service.py
 import difflib
 
+
 class SearchService:
 
     def exact_search(self, contacts, query):

@@ -82,16 +82,22 @@ class Presenter:
 
         # Header
         print(f"\n{Fore.BLUE}{Style.BRIGHT}{'=' * 120}{Style.RESET_ALL}")
-        print(f"{Fore.CYAN}{Style.BRIGHT}{'#':<4} {'Name':<20} {'Contact Information':<90}{Style.RESET_ALL}")
+        print(
+            f"{Fore.CYAN}{Style.BRIGHT}{'#':<4} {'Name':<20} {'Contact Information':<90}{Style.RESET_ALL}"
+        )
         print(f"{Fore.BLUE}{Style.BRIGHT}{'=' * 120}{Style.RESET_ALL}")
 
         # Print each contact
         for idx, contact in enumerate(contacts, 1):
             # Get all phones in one line
-            phones = "; ".join(p.value for p in contact.phones) if contact.phones else "-"
+            phones = (
+                "; ".join(p.value for p in contact.phones) if contact.phones else "-"
+            )
 
             # Get all emails in one line
-            emails = "; ".join(e.value for e in contact.emails) if contact.emails else "-"
+            emails = (
+                "; ".join(e.value for e in contact.emails) if contact.emails else "-"
+            )
 
             # Get address
             address = contact.address.value if contact.address else "-"
@@ -100,11 +106,21 @@ class Presenter:
             birthday = str(contact.birthday) if contact.birthday else "-"
 
             # Print contact info
-            print(f"{Fore.YELLOW}{idx:<4}{Style.RESET_ALL} {Fore.MAGENTA}{contact.name.value:<20}{Style.RESET_ALL}")
-            print(f"{'':26}{Fore.CYAN}Phones:{Style.RESET_ALL}   {Fore.GREEN}{phones}{Style.RESET_ALL}")
-            print(f"{'':26}{Fore.CYAN}Emails:{Style.RESET_ALL}   {Fore.GREEN}{emails}{Style.RESET_ALL}")
-            print(f"{'':26}{Fore.CYAN}Address:{Style.RESET_ALL}  {Fore.GREEN}{address}{Style.RESET_ALL}")
-            print(f"{'':26}{Fore.CYAN}Birthday:{Style.RESET_ALL} {Fore.GREEN}{birthday}{Style.RESET_ALL}")
+            print(
+                f"{Fore.YELLOW}{idx:<4}{Style.RESET_ALL} {Fore.MAGENTA}{contact.name.value:<20}{Style.RESET_ALL}"
+            )
+            print(
+                f"{'':26}{Fore.CYAN}Phones:{Style.RESET_ALL}   {Fore.GREEN}{phones}{Style.RESET_ALL}"
+            )
+            print(
+                f"{'':26}{Fore.CYAN}Emails:{Style.RESET_ALL}   {Fore.GREEN}{emails}{Style.RESET_ALL}"
+            )
+            print(
+                f"{'':26}{Fore.CYAN}Address:{Style.RESET_ALL}  {Fore.GREEN}{address}{Style.RESET_ALL}"
+            )
+            print(
+                f"{'':26}{Fore.CYAN}Birthday:{Style.RESET_ALL} {Fore.GREEN}{birthday}{Style.RESET_ALL}"
+            )
             print(f"{Fore.BLUE}{'-' * 120}{Style.RESET_ALL}")
 
         print(f"{Fore.CYAN}Total contacts: {len(contacts)}{Style.RESET_ALL}\n")
@@ -160,12 +176,18 @@ class Presenter:
     def print_birthdays_table(results: list[dict], days: int):
         """Print birthdays in a formatted table with colors"""
         if not results:
-            print(Presenter.warning(f"No contacts have birthdays in the next {days} days."))
+            print(
+                Presenter.warning(
+                    f"No contacts have birthdays in the next {days} days."
+                )
+            )
             return
 
         # Header
         print(f"\n{Fore.BLUE}{Style.BRIGHT}{'=' * 120}{Style.RESET_ALL}")
-        print(f"{Fore.CYAN}{Style.BRIGHT}{'#':<4} {'Name':<20} {'Birthday Information':<90}{Style.RESET_ALL}")
+        print(
+            f"{Fore.CYAN}{Style.BRIGHT}{'#':<4} {'Name':<20} {'Birthday Information':<90}{Style.RESET_ALL}"
+        )
         print(f"{Fore.BLUE}{Style.BRIGHT}{'=' * 120}{Style.RESET_ALL}")
 
         # Print each birthday
@@ -174,9 +196,7 @@ class Presenter:
             jubilee = (
                 " (BIG JUBILEE)"
                 if result["jubilee_type"] == "большой юбилей"
-                else " (Jubilee)"
-                if result["is_jubilee"]
-                else ""
+                else " (Jubilee)" if result["is_jubilee"] else ""
             )
             age_display = f"{result['age']} years{jubilee}"
             phone = result["phone"] if result["phone"] else "-"
@@ -188,15 +208,25 @@ class Presenter:
             )
 
             # Print birthday info
-            print(f"{Fore.YELLOW}{idx:<4}{Style.RESET_ALL} {Fore.MAGENTA}{result['name']:<20}{Style.RESET_ALL}")
-            print(f"{'':26}{Fore.CYAN}Age:{Style.RESET_ALL}        {Fore.GREEN}{age_display}{Style.RESET_ALL}")
-            print(f"{'':26}{Fore.CYAN}Birthday:{Style.RESET_ALL}   {Fore.GREEN}{birthday_display}{Style.RESET_ALL}")
+            print(
+                f"{Fore.YELLOW}{idx:<4}{Style.RESET_ALL} {Fore.MAGENTA}{result['name']:<20}{Style.RESET_ALL}"
+            )
+            print(
+                f"{'':26}{Fore.CYAN}Age:{Style.RESET_ALL}        {Fore.GREEN}{age_display}{Style.RESET_ALL}"
+            )
+            print(
+                f"{'':26}{Fore.CYAN}Birthday:{Style.RESET_ALL}   {Fore.GREEN}{birthday_display}{Style.RESET_ALL}"
+            )
             if result["is_shifted"]:
                 print(
                     f"{'':26}{Fore.CYAN}Congratulate:{Style.RESET_ALL} {Fore.GREEN}{result['weekday']} {result['date']} (shifted from {result['shift_reason']}){Style.RESET_ALL}"
                 )
-            print(f"{'':26}{Fore.CYAN}Phone:{Style.RESET_ALL}      {Fore.GREEN}{phone}{Style.RESET_ALL}")
-            print(f"{'':26}{Fore.CYAN}Email:{Style.RESET_ALL}      {Fore.GREEN}{email}{Style.RESET_ALL}")
+            print(
+                f"{'':26}{Fore.CYAN}Phone:{Style.RESET_ALL}      {Fore.GREEN}{phone}{Style.RESET_ALL}"
+            )
+            print(
+                f"{'':26}{Fore.CYAN}Email:{Style.RESET_ALL}      {Fore.GREEN}{email}{Style.RESET_ALL}"
+            )
             print(f"{Fore.BLUE}{'-' * 120}{Style.RESET_ALL}")
 
         # Statistics
@@ -218,7 +248,9 @@ class Presenter:
 
         # Header
         print(f"\n{Fore.BLUE}{Style.BRIGHT}{'=' * 120}{Style.RESET_ALL}")
-        print(f"{Fore.CYAN}{Style.BRIGHT}{'Command':<45} {'Description':<70}{Style.RESET_ALL}")
+        print(
+            f"{Fore.CYAN}{Style.BRIGHT}{'Command':<45} {'Description':<70}{Style.RESET_ALL}"
+        )
         print(f"{Fore.BLUE}{Style.BRIGHT}{'=' * 120}{Style.RESET_ALL}")
 
         # Category: Contact Management
@@ -237,18 +269,25 @@ class Presenter:
         ]
 
         for cmd, desc in commands_contacts:
-            print(f"{Fore.YELLOW}{cmd:<45}{Style.RESET_ALL} {Fore.GREEN}{desc}{Style.RESET_ALL}")
+            print(
+                f"{Fore.YELLOW}{cmd:<45}{Style.RESET_ALL} {Fore.GREEN}{desc}{Style.RESET_ALL}"
+            )
 
         # Category: Birthdays
         print(f"\n{Fore.MAGENTA}{Style.BRIGHT}Birthdays:{Style.RESET_ALL}")
         print(f"{Fore.BLUE}{'-' * 120}{Style.RESET_ALL}")
 
         commands_birthdays = [
-            ("birthdays <days>", "Show contacts with birthdays within the specified number of days"),
+            (
+                "birthdays <days>",
+                "Show contacts with birthdays within the specified number of days",
+            ),
         ]
 
         for cmd, desc in commands_birthdays:
-            print(f"{Fore.YELLOW}{cmd:<45}{Style.RESET_ALL} {Fore.GREEN}{desc}{Style.RESET_ALL}")
+            print(
+                f"{Fore.YELLOW}{cmd:<45}{Style.RESET_ALL} {Fore.GREEN}{desc}{Style.RESET_ALL}"
+            )
 
         # Category: Notes
         print(f"\n{Fore.MAGENTA}{Style.BRIGHT}Notes:{Style.RESET_ALL}")
@@ -263,7 +302,9 @@ class Presenter:
         ]
 
         for cmd, desc in commands_notes:
-            print(f"{Fore.YELLOW}{cmd:<45}{Style.RESET_ALL} {Fore.GREEN}{desc}{Style.RESET_ALL}")
+            print(
+                f"{Fore.YELLOW}{cmd:<45}{Style.RESET_ALL} {Fore.GREEN}{desc}{Style.RESET_ALL}"
+            )
 
         # Category: System
         print(f"\n{Fore.MAGENTA}{Style.BRIGHT}System:{Style.RESET_ALL}")
@@ -275,14 +316,26 @@ class Presenter:
         ]
 
         for cmd, desc in commands_system:
-            print(f"{Fore.YELLOW}{cmd:<45}{Style.RESET_ALL} {Fore.GREEN}{desc}{Style.RESET_ALL}")
+            print(
+                f"{Fore.YELLOW}{cmd:<45}{Style.RESET_ALL} {Fore.GREEN}{desc}{Style.RESET_ALL}"
+            )
 
         print(f"{Fore.BLUE}{Style.BRIGHT}{'=' * 120}{Style.RESET_ALL}")
 
         # Usage examples
         print(f"\n{Fore.CYAN}{Style.BRIGHT}Usage Examples:{Style.RESET_ALL}")
-        print(f"{Fore.WHITE}  add                          {Fore.CYAN}→ Add new contact with all params{Style.RESET_ALL}")
-        print(f"{Fore.WHITE}  show                         {Fore.CYAN}→ Find contact by name{Style.RESET_ALL}")
-        print(f"{Fore.WHITE}  search-contacts              {Fore.CYAN}→ Find contacts with <query>{Style.RESET_ALL}")
-        print(f"{Fore.WHITE}  birthdays 7                  {Fore.CYAN}→ Birthdays in the next 7 days{Style.RESET_ALL}")
-        print(f"{Fore.WHITE}  note-add milk buy            {Fore.CYAN}→ Add a new note{Style.RESET_ALL}\n")
+        print(
+            f"{Fore.WHITE}  add                          {Fore.CYAN}→ Add new contact with all params{Style.RESET_ALL}"
+        )
+        print(
+            f"{Fore.WHITE}  show                         {Fore.CYAN}→ Find contact by name{Style.RESET_ALL}"
+        )
+        print(
+            f"{Fore.WHITE}  search-contacts              {Fore.CYAN}→ Find contacts with <query>{Style.RESET_ALL}"
+        )
+        print(
+            f"{Fore.WHITE}  birthdays 7                  {Fore.CYAN}→ Birthdays in the next 7 days{Style.RESET_ALL}"
+        )
+        print(
+            f"{Fore.WHITE}  note-add milk buy            {Fore.CYAN}→ Add a new note{Style.RESET_ALL}\n"
+        )

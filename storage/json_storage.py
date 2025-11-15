@@ -27,14 +27,14 @@ class JSONStorage(StorageInterface):
             return self._deserialize(data)
 
     def _serialize(self, obj) -> dict:
-        if hasattr(obj, '__dict__'):
+        if hasattr(obj, "__dict__"):
             result = {}
             for key, value in obj.__dict__.items():
                 if isinstance(value, list):
                     result[key] = [self._serialize(item) for item in value]
                 elif isinstance(value, dict):
                     result[key] = {k: self._serialize(v) for k, v in value.items()}
-                elif hasattr(value, '__dict__'):
+                elif hasattr(value, "__dict__"):
                     result[key] = self._serialize(value)
                 else:
                     result[key] = value

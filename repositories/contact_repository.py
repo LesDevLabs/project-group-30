@@ -6,6 +6,7 @@ from models.note import Note
 from search.search_service import SearchService
 from cli.presenter import Presenter
 
+
 class ContactRepository:
     def __init__(self):
         self.contacts = {}
@@ -60,7 +61,9 @@ class ContactRepository:
         query = query.lower().strip()
 
         for note in self.notes:
-            if query in note.text.lower() or any(query in tag.lower() for tag in note.tags):
+            if query in note.text.lower() or any(
+                query in tag.lower() for tag in note.tags
+            ):
                 return note
 
         return None
@@ -73,8 +76,10 @@ class ContactRepository:
         else:
             query = query.lower().strip()
             res = [
-                note for note in self.notes
-                if query in note.text.lower() or any(query in tag.lower() for tag in note.tags)
+                note
+                for note in self.notes
+                if query in note.text.lower()
+                or any(query in tag.lower() for tag in note.tags)
             ]
 
         return (res, self.format_notes(res, header))
@@ -109,7 +114,7 @@ class ContactRepository:
         if new_tags is not None and len(new_tags) > 0:
             note.tags = new_tags
 
-        return self.format_notes(note, Presenter.success(' Note updated:'))
+        return self.format_notes(note, Presenter.success(" Note updated:"))
 
     def notes_by_tags(self, notes=None):
         if not notes:

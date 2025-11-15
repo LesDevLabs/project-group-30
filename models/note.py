@@ -1,4 +1,3 @@
-
 class Note:
     def __init__(self, text, tags=None):
         self.text = text
@@ -19,6 +18,6 @@ class Note:
     def __str__(self):
         if self.tags:
             tags_str = ", ".join(self.tags)
-            return f'📝 {self.text}  [Tags: {tags_str}]'
+            return f"📝 {self.text}  [Tags: {tags_str}]"
         else:
-            return f'📝 {self.text}'
+            return f"📝 {self.text}"

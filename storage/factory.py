@@ -25,7 +25,7 @@ class StorageFactory:
 
         if base_path is None:
             base_path = Path(__file__).resolve().parent.parent / "files"
-        
+
         # Create directory if it doesn't exist
         base_path.mkdir(parents=True, exist_ok=True)
 

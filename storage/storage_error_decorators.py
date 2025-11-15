@@ -15,6 +15,7 @@ def handle_save_errors(func):
         except Exception as e:
             print(f"Unexpected error while saving: {e}")
             return False
+
     return wrapper
 
 
@@ -34,4 +35,5 @@ def handle_load_errors(func):
         except Exception as e:
             print(f"Can't load data from {self.file_path}: {e}")
             return None
+
     return wrapper
