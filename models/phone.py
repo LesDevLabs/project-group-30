@@ -11,10 +11,10 @@ class Phone(Field):
     def value(self, phone: str):
         formatted_phone = normalize_phone(phone)
 
-        if (not formatted_phone.isdigit()):
-            raise ValidationError('phone', 'Expected only digits')
+        if not formatted_phone.isdigit():
+            raise ValidationError("phone", "Expected only digits")
 
-        if (len(formatted_phone) != 12):
-            raise ValidationError('phone', 'Invalid phone number. Format: 380XXXXXXXXX')
+        if len(formatted_phone) != 12:
+            raise ValidationError("phone", "Invalid phone number. Format: 380XXXXXXXXX")
 
         self._value = phone

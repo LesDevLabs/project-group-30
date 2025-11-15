@@ -11,10 +11,10 @@ class Email(Field):
     def value(self, email: str):
         email_pattern = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
 
-        if ((not email) or not bool(email.strip())):
-            raise ValidationError('email', 'Please enter email')
+        if (not email) or not bool(email.strip()):
+            raise ValidationError("email", "Please enter email")
 
-        if (not re.match(email_pattern, email)):
-            raise ValidationError('email', 'Email is not valid')
+        if not re.match(email_pattern, email):
+            raise ValidationError("email", "Email is not valid")
 
         self._value = email

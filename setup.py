@@ -9,7 +9,15 @@ setup(
     long_description=open("README.md", encoding="utf-8").read(),
     long_description_content_type="text/markdown",
     url="https://github.com/LesDevLabs/project-group-30",
-    packages=["cli", "handlers", "models", "repositories", "search", "storage", "utils"],
+    packages=[
+        "cli",
+        "handlers",
+        "models",
+        "repositories",
+        "search",
+        "storage",
+        "utils",
+    ],
     py_modules=["main"],
     classifiers=[
         "Programming Language :: Python :: 3",

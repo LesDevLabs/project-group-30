@@ -36,7 +36,11 @@ class CommandHandler:
 
     @input_error
     def add_contact(self):
-        print(Presenter.info("Let's create a new contact. Name is required. Other fields are optional"))
+        print(
+            Presenter.info(
+                "Let's create a new contact. Name is required. Other fields are optional"
+            )
+        )
         print(Presenter.info("Press Enter to skip any optional field."))
 
         while True:
@@ -52,48 +56,65 @@ class CommandHandler:
             contact = Record(name)
             self.repository.add_contact(contact)
         else:
-            return Presenter.warning("Contact already exist, please use update to modify")
+            return Presenter.warning(
+                "Contact already exist, please use update to modify"
+            )
 
-        # Обработка телефона с повторным вводом при ошибке
         while True:
-            phone = input(Presenter.info("Phone (optional): ") + Presenter.format_hint("[380XXXXXXXXX]") + ": ").strip()
+            phone = input(
+                Presenter.info("Phone (optional): ")
+                + Presenter.format_hint("[380XXXXXXXXX]")
+                + ": "
+            ).strip()
             if not phone:
-                break  # Пропускаем если пусто
+                break
             try:
                 contact.add_phone(phone)
-                break  # Успешно добавлен
+                break
             except Exception as e:
-                print(Presenter.error(f"Error: {e}. Please try again or press Enter to skip."))
+                print(
+                    Presenter.error(
+                        f"Error: {e}. Please try again or press Enter to skip."
+                    )
+                )
                 continue
 
-        # Обработка email с повторным вводом при ошибке
         while True:
             email = input(Presenter.info("Email (optional): ")).strip()
             if not email:
-                break  # Пропускаем если пусто
+                break
             try:
                 contact.add_email(email)
-                break  # Успешно добавлен
+                break
             except Exception as e:
-                print(Presenter.error(f"Error: {e}. Please try again or press Enter to skip."))
+                print(
+                    Presenter.error(
+                        f"Error: {e}. Please try again or press Enter to skip."
+                    )
+                )
                 continue
 
         address = input(Presenter.info("Address (optional): ")).strip() or None
         if address:
             contact.set_address(address)
 
-        # Обработка дня рождения с повторным вводом при ошибке
         while True:
             birthday = input(
-                Presenter.info("Birthday (optional): ") + Presenter.format_hint("[dd.mm.yyyy]") + ": "
+                Presenter.info("Birthday (optional): ")
+                + Presenter.format_hint("[dd.mm.yyyy]")
+                + ": "
             ).strip()
             if not birthday:
-                break  # Пропускаем если пусто
+                break
             try:
                 contact.set_birthday(birthday)
-                break  # Успешно добавлен
+                break
             except Exception as e:
-                print(Presenter.error(f"Error: {e}. Please try again or press Enter to skip."))
+                print(
+                    Presenter.error(
+                        f"Error: {e}. Please try again or press Enter to skip."
+                    )
+                )
                 continue
 
         return Presenter.success("Contact added.")
@@ -138,7 +159,11 @@ class CommandHandler:
                 return "Return to main menu"
 
             if choice not in ["1", "2", "3", "4", "5"]:
-                print(Presenter.error("Invalid choice. Please enter a number from 1 to 6."))
+                print(
+                    Presenter.error(
+                        "Invalid choice. Please enter a number from 1 to 6."
+                    )
+                )
                 continue
 
             # Get contact name
@@ -199,26 +224,36 @@ class CommandHandler:
         contact.name.value = new_name
         self.repository.add_contact(contact)
 
-        return Presenter.success(f"Contact name changed from {current_name} to {new_name}.")
+        return Presenter.success(
+            f"Contact name changed from {current_name} to {new_name}."
+        )
 
     @input_error
     def _change_phone(self, contact: Record, name: str) -> str:
         """Handle phone editing"""
         if not contact.phones:
             print(Presenter.info("This contact has no phone numbers."))
-            add_new = input("Would you like to add a new phone? (y/n): ").strip().lower()
+            add_new = (
+                input("Would you like to add a new phone? (y/n): ").strip().lower()
+            )
             # Allow Enter to cancel
             if not add_new:
                 return None
             if add_new == "y":
                 while True:
-                    new_phone = input("Enter new phone " + Presenter.format_hint("[380XXXXXXXXX]") + ": ").strip()
+                    new_phone = input(
+                        "Enter new phone "
+                        + Presenter.format_hint("[380XXXXXXXXX]")
+                        + ": "
+                    ).strip()
                     # Allow Enter to cancel
                     if not new_phone:
                         return None
                     try:
                         contact.add_phone(new_phone)
-                        return Presenter.success(f"Phone {new_phone} added to contact {name}.")
+                        return Presenter.success(
+                            f"Phone {new_phone} added to contact {name}."
+                        )
                     except Exception as e:
                         print(Presenter.error(f"Error: {e}. Please try again."))
                         continue
@@ -258,7 +293,11 @@ class CommandHandler:
                     if contact.find_phone(old_phone):
                         break
                     else:
-                        print(Presenter.error(f"Phone {old_phone} not found. Please try again."))
+                        print(
+                            Presenter.error(
+                                f"Phone {old_phone} not found. Please try again."
+                            )
+                        )
                         continue
             except Exception as e:
                 print(Presenter.error(f"Error: {e}. Please try again."))
@@ -266,13 +305,17 @@ class CommandHandler:
 
         # Get new phone
         while True:
-            new_phone = input("Enter new phone " + Presenter.format_hint("[380XXXXXXXXX]") + ": ").strip()
+            new_phone = input(
+                "Enter new phone " + Presenter.format_hint("[380XXXXXXXXX]") + ": "
+            ).strip()
             # Allow Enter to cancel
             if not new_phone:
                 return None
             try:
                 contact.edit_phone(old_phone, new_phone)
-                return Presenter.success(f"Phone number for {name} changed from {old_phone} to {new_phone}.")
+                return Presenter.success(
+                    f"Phone number for {name} changed from {old_phone} to {new_phone}."
+                )
             except Exception as e:
                 print(Presenter.error(f"Error: {e}. Please try again."))
                 continue
@@ -282,7 +325,9 @@ class CommandHandler:
         """Handle email editing"""
         if not contact.emails:
             print(Presenter.info("This contact has no email addresses."))
-            add_new = input("Would you like to add a new email? (y/n): ").strip().lower()
+            add_new = (
+                input("Would you like to add a new email? (y/n): ").strip().lower()
+            )
             # Allow Enter to cancel
             if not add_new:
                 return None
@@ -294,7 +339,9 @@ class CommandHandler:
                         return None
                     try:
                         contact.add_email(new_email)
-                        return Presenter.success(f"Email {new_email} added to contact {name}.")
+                        return Presenter.success(
+                            f"Email {new_email} added to contact {name}."
+                        )
                     except Exception as e:
                         print(Presenter.error(f"Error: {e}. Please try again."))
                         continue
@@ -334,7 +381,11 @@ class CommandHandler:
                     if contact.find_email(old_email):
                         break
                     else:
-                        print(Presenter.error(f"Email {old_email} not found. Please try again."))
+                        print(
+                            Presenter.error(
+                                f"Email {old_email} not found. Please try again."
+                            )
+                        )
                         continue
             except Exception as e:
                 print(Presenter.error(f"Error: {e}. Please try again."))
@@ -348,7 +399,9 @@ class CommandHandler:
                 return None
             try:
                 contact.edit_email(old_email, new_email)
-                return Presenter.success(f"Email for {name} changed from {old_email} to {new_email}.")
+                return Presenter.success(
+                    f"Email for {name} changed from {old_email} to {new_email}."
+                )
             except Exception as e:
                 print(Presenter.error(f"Error: {e}. Please try again."))
                 continue
@@ -373,7 +426,9 @@ class CommandHandler:
             print(Presenter.info(f"Current birthday: {contact.birthday}"))
 
         while True:
-            birthday = input("Enter new birthday " + Presenter.format_hint("[dd.mm.yyyy]") + ": ").strip()
+            birthday = input(
+                "Enter new birthday " + Presenter.format_hint("[dd.mm.yyyy]") + ": "
+            ).strip()
             # Allow Enter to cancel
             if not birthday:
                 return None
@@ -442,7 +497,11 @@ class CommandHandler:
     @input_error
     def delete_phone(self) -> str:
         """Delete a phone number from a contact"""
-        print(Presenter.info("Let's delete phone number from contact. Please enter contact name"))
+        print(
+            Presenter.info(
+                "Let's delete phone number from contact. Please enter contact name"
+            )
+        )
         while True:
             name = input(Presenter.info("Name (required): ")).strip()
             if not name:
@@ -455,27 +514,21 @@ class CommandHandler:
 
         Presenter.print_contacts_table([record])
 
-        if (len(record.phones) == 0):
+        if len(record.phones) == 0:
             return Presenter.error(
                 "This contact doesn’t have a phone number. Nothing to delete."
-                )
+            )
 
         while True:
-            phone = input(
-                Presenter.info("Phone to delete(required): ")
-                ).strip()
+            phone = input(Presenter.info("Phone to delete(required): ")).strip()
             if not phone:
-                print(
-                    Presenter.error("Phone is required. Please enter a value.")
-                    )
+                print(Presenter.error("Phone is required. Please enter a value."))
                 continue
             break
 
         phone_obj = record.find_phone(phone)
         if not phone_obj:
-            return Presenter.error(
-                f"Phone {phone} not found for contact {name}."
-                )
+            return Presenter.error(f"Phone {phone} not found for contact {name}.")
 
         record.remove_phone(phone)
         return Presenter.success(f"Phone {phone} removed from contact {name}.")
@@ -511,7 +564,9 @@ class CommandHandler:
         try:
             days_int = int(days)
         except ValueError:
-            raise ValueError(f"Invalid number of days: {days}. Please provide a valid integer.")
+            raise ValueError(
+                f"Invalid number of days: {days}. Please provide a valid integer."
+            )
         results = self.birthday_service.find_near(days_int)
         Presenter.print_birthdays_table(results, days_int)
         return ""
@@ -522,7 +577,11 @@ class CommandHandler:
             text = input(Presenter.info("Enter note text: ")).strip()
 
         if tags is None:
-            raw = input(Presenter.info("Enter tags separated by commas (or press Enter to continue): ")).strip()
+            raw = input(
+                Presenter.info(
+                    "Enter tags separated by commas (or press Enter to continue): "
+                )
+            ).strip()
             if raw:
                 tags = [t.strip() for t in raw.split(",") if t.strip()]
             else:
@@ -541,7 +600,9 @@ class CommandHandler:
             notes, msg = self.repository.search_notes(query)
             print(msg)
 
-            query = input(Presenter.info("Enter a search string (or press Enter to continue): ")).strip()
+            query = input(
+                Presenter.info("Enter a search string (or press Enter to continue): ")
+            ).strip()
             if not query:
                 break
 
@@ -549,7 +610,11 @@ class CommandHandler:
             return "No notes to delete. Deletion cancelled."
 
         while True:
-            user_input = input(Presenter.info(f"Enter the number of the note to delete 1-{len(notes)} (or press Enter to exit): ")).strip()
+            user_input = input(
+                Presenter.info(
+                    f"Enter the number of the note to delete 1-{len(notes)} (or press Enter to exit): "
+                )
+            ).strip()
 
             if not user_input:
                 break
@@ -575,7 +640,9 @@ class CommandHandler:
             notes, msg = self.repository.search_notes(query)
             print(msg)
 
-            query = input(Presenter.info("Enter a search string (or press Enter to exit): ")).strip()
+            query = input(
+                Presenter.info("Enter a search string (or press Enter to exit): ")
+            ).strip()
             if not query:
                 break
 
@@ -587,7 +654,9 @@ class CommandHandler:
             notes, msg = self.repository.search_notes(query)
             print(msg)
 
-            query = input(Presenter.info("Enter a search string (or press Enter to continue): ")).strip()
+            query = input(
+                Presenter.info("Enter a search string (or press Enter to continue): ")
+            ).strip()
             if not query:
                 break
 
@@ -595,7 +664,11 @@ class CommandHandler:
             return "No notes to edit. Edit cancelled."
 
         while True:
-            user_input = input(Presenter.info(f"Enter the number of the note to edit 1-{len(notes)} (or press Enter to exit): ")).strip()
+            user_input = input(
+                Presenter.info(
+                    f"Enter the number of the note to edit 1-{len(notes)} (or press Enter to exit): "
+                )
+            ).strip()
 
             if not user_input:
                 return "Edit cancelled."
@@ -613,9 +686,15 @@ class CommandHandler:
             break
 
         print(self.repository.format_notes(note_to_edit, " Editing..."))
-        new_text = input(Presenter.info("Enter a new note text (or press Enter to continue): ")).strip()
+        new_text = input(
+            Presenter.info("Enter a new note text (or press Enter to continue): ")
+        ).strip()
 
-        tags = input(Presenter.info("Enter new tags separated by commas (or press Enter to continue): ")).strip() 
+        tags = input(
+            Presenter.info(
+                "Enter new tags separated by commas (or press Enter to continue): "
+            )
+        ).strip()
         if tags:
             tags = [t.strip() for t in tags.split(",") if t.strip()]
 
