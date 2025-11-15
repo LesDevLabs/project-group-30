@@ -21,33 +21,13 @@ setup(
     py_modules=["main"],
     classifiers=[
         "Programming Language :: Python :: 3",
-        "Programming Language :: Python :: 3.8",
-        "Programming Language :: Python :: 3.9",
-        "Programming Language :: Python :: 3.10",
-        "Programming Language :: Python :: 3.11",
-        "Programming Language :: Python :: 3.12",
         "License :: OSI Approved :: MIT License",
-        "Operating System :: OS Independent",
-        "Development Status :: 4 - Beta",
-        "Intended Audience :: End Users/Desktop",
-        "Topic :: Office/Business",
-        "Topic :: Utilities",
-        "Environment :: Console",
     ],
-    keywords="contact-manager, notes, cli, assistant, contacts, birthday-reminder, tags",
     python_requires=">=3.8",
-    install_requires=[
-        "colorama>=0.4.6",
-        "rich>=13.0.0",
-        "prompt_toolkit>=3.0.0",
-    ],
+    install_requires=["colorama", "rich", "prompt_toolkit"],
     entry_points={
         "console_scripts": [
             "assistant-bot-G30=main:main",
         ],
-    },
-    project_urls={
-        "Bug Reports": "https://github.com/LesDevLabs/project-group-30/issues",
-        "Source": "https://github.com/LesDevLabs/project-group-30",
     },
 )
